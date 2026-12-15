@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pertama Web | Pengeluaran Harian</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="shell">
+		<header class="topbar">
+			<div class="brand">
+				<div class="brand-mark">P</div>
+				<div><p class="brand-name">PratamaPay</p><p class="brand-caption">Ruang kecil untuk lebih sadar</p></div>
+			</div>
+			<div class="today" id="todayLabel"></div>
+		</header>
+
+		<section class="hero">
+			<p class="eyebrow">Catatan harian</p>
+			<h1>Uangmu, ceritamu hari ini.</h1>
+			<p class="hero-copy">Catat pengeluaran kecil maupun besar dengan tenang. Satu hari, satu langkah lebih dekat pada keputusan yang lebih baik.</p>
+		</section>
+
+		<section class="content">
+			<form class="panel" id="expenseForm">
+				<div class="panel-heading"><div><h2>Tambah pengeluaran</h2><p class="panel-label">Apa yang kamu keluarkan hari ini?</p></div><span class="date-chip" id="formDate"></span></div>
+				<div class="field-grid">
+					<div class="field full">
+						<label for="description">Nama pengeluaran</label>
+						<input id="description" required placeholder="Contoh: Makan siang" maxlength="50"></div>
+					<div class="field"><label for="amount">Jumlah</label><input id="amount" required type="text" inputmode="numeric" placeholder="Contoh: 30.000"></div>
+					<div class="field"><label for="category">Kategori</label><select id="category"><option value="Makanan">Makanan</option><option value="Transportasi">Transportasi</option><option value="Belanja">Belanja</option><option value="Tagihan">Tagihan</option><option value="Hiburan">Hiburan</option><option value="Lainnya">Lainnya</option></select></div>
+					<div class="field full"><label for="expenseDate">Tanggal transaksi</label><input id="expenseDate" required type="date"></div>
+				</div>
+				<div class="form-actions"><button type="reset" class="button button-quiet">Bersihkan</button><button type="submit" class="button button-primary">+ Simpan catatan</button></div>
+			</form>
+
+			<aside class="panel">
+				<div class="panel-heading"><div><h2>Ringkasan</h2><p class="panel-label">Gambaran pengeluaranmu</p></div></div>
+				<div class="stats"><div class="stat wide"><span class="stat-name">Total hari ini</span><span class="stat-value" id="totalToday">Rp 0</span></div><div class="stat"><span class="stat-name">Transaksi</span><span class="stat-value" id="countToday">0</span></div><div class="stat"><span class="stat-name">Rata-rata</span><span class="stat-value" id="averageToday">Rp 0</span></div></div>
+				<div id="categorySummary"></div>
+			</aside>
+
+			<section class="panel list-panel">
+				<div class="panel-heading"><div><h2>Catatan pengeluaran</h2><p class="panel-label" id="listSubtitle">Semua transaksi tersimpan di perangkat ini.</p></div><div class="list-tools"><input type="date" id="filterDate" aria-label="Filter tanggal"><button type="button" class="date-reset" id="showAllDates">Semua tanggal</button></div></div>
+				<div class="backup-tools">
+					<button type="button" class="date-reset" id="exportExpenses">Unduh cadangan</button>
+					<button type="button" class="date-reset" id="importExpenses">Pulihkan cadangan</button>
+					<input type="file" id="backupFile" accept=".json,application/json" hidden>
+				</div>
+				<div class="expense-list" id="expenseList"></div>
+			</section>
+
+			<section class="panel monthly-panel">
+				<div class="panel-heading"><div><h2>Rekap bulanan</h2><p class="panel-label" id="monthlySubtitle">Ringkasan semua pengeluaran pada bulan terpilih.</p></div><input type="month" id="summaryMonth" aria-label="Pilih bulan rekap"></div>
+				<div class="monthly-stats">
+					<div class="monthly-stat"><span class="stat-name">Total bulan ini</span><strong id="monthlyTotal">Rp 0</strong></div>
+					<div class="monthly-stat"><span class="stat-name">Transaksi</span><strong id="monthlyCount">0</strong></div>
+					<div class="monthly-stat"><span class="stat-name">Rata-rata transaksi</span><strong id="monthlyAverage">Rp 0</strong></div>
+				</div>
+				<div class="monthly-chart">
+					<div class="chart-heading">
+						<div><h3>Pengeluaran per tanggal</h3><p>Total pengeluaran pada setiap tanggal di bulan terpilih.</p></div>
+						<span class="chart-period">HARIAN</span>
+					</div>
+					<div class="chart-surface"><canvas id="monthlyChart" role="img"></canvas></div>
+					<p class="chart-description" id="monthlyChartDescription"></p>
+				</div>
+			</section>
+		</section>
+	</main>
+	<div class="toast" id="toast" role="status"></div>
+	<script src="script.js"></script>
+</body>
+</html>
